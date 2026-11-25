@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "timetick": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@timetick/mcp@latest"
+      ]
+    }
+  }
+}

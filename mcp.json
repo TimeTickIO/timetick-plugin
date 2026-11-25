@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "timetick": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@timetick/mcp@latest"
+      ],
+      "env": {
+        "TIMETICK_MCP_TOOLSET": "compact"
+      }
+    }
+  }
+}

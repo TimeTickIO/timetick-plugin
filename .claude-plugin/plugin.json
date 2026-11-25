@@ -1,0 +1,30 @@
+{
+  "name": "timetick",
+  "displayName": "TimeTick",
+  "version": "0.4.0",
+  "description": "Test your CSMS with TimeTick simulators, or your real charger against TimeTick's CSMS, over OCPP 1.6, 2.0.1 and 2.1.",
+  "author": {
+    "name": "TimeTick",
+    "email": "support@timetick.io",
+    "url": "https://timetick.io"
+  },
+  "homepage": "https://timetick.io",
+  "repository": "https://github.com/TimeTickIO/timetick-plugin",
+  "license": "AGPL-3.0-or-later",
+  "keywords": [
+    "ocpp",
+    "ocpp-1.6",
+    "ocpp-2.0.1",
+    "ocpp-2.1",
+    "csms",
+    "ev-charging",
+    "ev-charger",
+    "simulator",
+    "stress-test",
+    "mcp"
+  ],
+  "icon": "./assets/icon.png",
+  "supportUrl": "https://timetick.io/contact",
+  "privacyPolicyUrl": "https://timetick.io/privacy-policy",
+  "termsOfServiceUrl": "https://timetick.io/terms"
+}

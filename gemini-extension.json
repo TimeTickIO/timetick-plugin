@@ -1,0 +1,15 @@
+{
+  "name": "timetick",
+  "version": "0.4.0",
+  "description": "Test your CSMS with TimeTick simulators, or your real charger against TimeTick's CSMS, over OCPP 1.6, 2.0.1 and 2.1.",
+  "mcpServers": {
+    "timetick": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@timetick/mcp@latest"
+      ]
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

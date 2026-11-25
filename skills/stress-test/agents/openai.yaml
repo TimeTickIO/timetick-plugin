@@ -1,0 +1,5 @@
+interface:
+  display_name: "Run a Stress Test"
+
+policy:
+  allow_implicit_invocation: true

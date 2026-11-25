@@ -1,0 +1,5 @@
+interface:
+  display_name: "Test a real charger"
+
+policy:
+  allow_implicit_invocation: true

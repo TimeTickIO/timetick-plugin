@@ -1,0 +1,48 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "timetick",
+  "version": "0.4.0",
+  "description": "Test your CSMS with TimeTick simulators, or your real charger against TimeTick's CSMS, over OCPP 1.6, 2.0.1 and 2.1.",
+  "author": {
+    "name": "TimeTick",
+    "email": "support@timetick.io",
+    "url": "https://timetick.io"
+  },
+  "homepage": "https://timetick.io",
+  "repository": "https://github.com/TimeTickIO/timetick-plugin",
+  "license": "AGPL-3.0-or-later",
+  "keywords": [
+    "ocpp",
+    "ocpp-1.6",
+    "ocpp-2.0.1",
+    "ocpp-2.1",
+    "csms",
+    "ev-charging",
+    "ev-charger",
+    "simulator",
+    "stress-test",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "TimeTick",
+        "shortDescription": "Test your CSMS and EV chargers",
+        "longDescription": "Test your CSMS with TimeTick simulators, or your real EV charger against TimeTick's CSMS, over OCPP 1.6, 2.0.1 and 2.1. The agent creates the simulators or registers your charger, then runs the tests. When a step fails, it reads the OCPP messages and explains the cause. A Stress Test runs the same test on many simulators at once against your CSMS. You need a TimeTick account. Billing, team members and API keys are managed in the TimeTick portal.",
+        "developerName": "TimeTick",
+        "category": "Developer Tools",
+        "websiteURL": "https://timetick.io",
+        "supportURL": "https://timetick.io/contact",
+        "privacyPolicyURL": "https://timetick.io/privacy-policy",
+        "termsOfServiceURL": "https://timetick.io/terms",
+        "defaultPrompt": [
+          "$demo on OCPP 2.0.1",
+          "Test my CSMS at wss://csms.example.com/ocpp with a full charging session on OCPP 1.6.",
+          "$explain-run my last run"
+        ],
+        "composerIcon": "./assets/composer-icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+interface:
+  display_name: "TimeTick demo"
+
+policy:
+  allow_implicit_invocation: true
