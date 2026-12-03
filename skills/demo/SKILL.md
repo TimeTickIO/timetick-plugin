@@ -8,8 +8,8 @@ disable-model-invocation: true
 Run one simulator through a short charging session against TimeTick's own CSMS. Follow the `timetick-testing` skill for the details of each tool. Use anything the user already said, including text after the command.
 
 1. If the user didn't ask for the demo by name, confirm before creating anything or running a test.
-2. The TimeTick tools come from the `timetick` MCP server. If your client loads tools on demand, search for them by name, such as `whoami` or `list_simulators`, before you decide a tool is missing. Call `whoami`, and `login` if the user isn't signed in.
-3. Call `get_context`. If the account has no project, create one with `create_project`, named "My project", with this machine's timezone. Tell the user that this starts their free trial.
+2. The TimeTick tools come from the `timetick` MCP server. If your client loads tools on demand, search for them by name, such as `whoami` or `list_simulators`, before you decide a tool is missing. If they are still missing, ask the user to sign in to TimeTick from the client: `/mcp` in Claude Code, `/mcp login timetick` in Codex, `/mcp auth timetick` in Gemini CLI. Then call `whoami`.
+3. Call `get_context`. If the account has no project, create one with `create_project`, named "My project", with the user's timezone. Ask for it if you don't know it. Tell the user that this starts their free trial.
 4. Use the protocol the user asked for. If they didn't name one, use OCPP 2.0.1 and say so.
 5. Tell the user that demo runs count toward their plan's usage, like any other test run.
 6. Reuse what an earlier demo created, and create only what is missing:

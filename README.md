@@ -9,12 +9,11 @@ There are two setups:
 
 A Stress Test runs the same test on many simulators at once against your CSMS.
 
-The plugin contains the [TimeTick MCP server](https://www.npmjs.com/package/@timetick/mcp), a testing skill the agent uses on its own, and five commands. It works with Claude Code, Codex and Gemini CLI. Other MCP clients can use the server directly.
+The plugin connects your agent to the TimeTick MCP server at `https://mcp.timetick.io/mcp`, and adds a testing skill the agent uses on its own and five commands. It works with Claude Code, Codex and Gemini CLI. Other MCP clients can use the server directly.
 
 ## Requirements
 
 - A TimeTick account. You can create one when you sign in.
-- Node.js 18.14 or later. The client starts the server with `npx`.
 
 ## Install
 
@@ -38,7 +37,7 @@ claude plugin install timetick@timetick
 codex plugin marketplace add TimeTickIO/timetick-plugin
 ```
 
-Then enter `/plugins` in Codex, install TimeTick, and start a new session.
+Then enter `/plugins` in Codex, install TimeTick, and start a new session. Sign in with `/mcp login timetick`.
 
 In Codex the plugin loads a core tool set; deleting things, tags, API keys, your profile, renaming or deleting a project, and changing or deleting a test run are done in the portal.
 
@@ -52,7 +51,9 @@ Restart Gemini CLI after installing.
 
 ### Other MCP clients
 
-Add the server to your client's MCP configuration:
+If your client connects to remote MCP servers, add `https://mcp.timetick.io/mcp`. The client opens TimeTick in your browser to sign in.
+
+Otherwise, run the server on your computer with Node.js 18.14 or later. Add it to your client's MCP configuration:
 
 ```json
 {
@@ -65,13 +66,27 @@ Add the server to your client's MCP configuration:
 }
 ```
 
-This gives you the tools without the commands or the testing skill.
+Either way, you get the tools without the commands or the testing skill.
 
 ## Sign in
 
-Ask the agent to sign in to TimeTick. It opens TimeTick in your browser, where you sign in or create an account and click **Allow**. TimeTick then creates an API key named after your client, for example "Claude Code", and the server stores it on your computer.
+Sign in once from your client:
 
-You can also sign in from a terminal:
+| Client | How to sign in |
+| --- | --- |
+| Claude Code | `/mcp`, then sign in to the TimeTick server |
+| Codex | `/mcp login timetick`, or `codex mcp login timetick` in a shell |
+| Gemini CLI | `/mcp auth timetick` |
+
+The client opens TimeTick in your browser. Sign in or create an account and click **Allow**. TimeTick then creates an API key named after your client, for example "Claude Code", and your client stays signed in. Some clients start the sign-in on their own the first time the agent uses TimeTick.
+
+Sign in again the same way if the agent says the sign-in is no longer accepted, for example after the key was deleted in the portal.
+
+To switch accounts, sign out of TimeTick in your client, sign in again and choose **Use a different account** on the Allow page.
+
+### With the npx setup
+
+Ask the agent to sign in to TimeTick. It opens TimeTick in your browser, where you sign in and click **Allow**, and the server stores the key on your computer. You can also sign in from a terminal:
 
 ```shell
 npx -y @timetick/mcp@latest login
@@ -124,8 +139,14 @@ These are done in the [TimeTick portal](https://app.timetick.io), not through th
 
 ## Data and privacy
 
-- The MCP server runs on your computer. It sends the agent's tool calls, such as "create a simulator" or "run this test", to the TimeTick API at `https://app.timetick.io/graphql`, together with your API key and the server version. It doesn't send your conversation with the agent.
+- Your client sends the agent's tool calls, such as "create a simulator" or "run this test", to the TimeTick MCP server at `https://mcp.timetick.io/mcp`. The server runs them against the TimeTick API with your API key. It doesn't receive your conversation with the agent.
+- The server keeps your API key encrypted. Your client gets its own sign-in token for the server, not the key.
 - Simulators run in TimeTick's cloud and connect to your CSMS from there.
+- Deleting the key under **API keys** in the portal ends the sign-in.
+
+With the npx setup:
+
+- The MCP server runs on your computer. It sends the agent's tool calls to the TimeTick API at `https://app.timetick.io/graphql`, together with your API key and the server version.
 - During sign-in, the browser passes a one-time code back to a local address on your computer (`127.0.0.1`), and the server exchanges it for the key. The key is stored in `~/.timetick/credentials.json`, readable only by your user. The file holds one key for the TimeTick address it was created for.
 - Signing out deletes the key on TimeTick and removes the file.
 - When the agent checks your sign-in status, the server asks the npm registry whether a newer version is available.
@@ -134,7 +155,7 @@ See the [TimeTick privacy policy](https://timetick.io/privacy-policy) for how Ti
 
 ## Update
 
-The server runs as `@timetick/mcp@latest`, so restarting the client picks up a new server version. To update the plugin itself:
+The hosted server updates on its own. With the npx setup, the server runs as `@timetick/mcp@latest`, so restarting the client picks up a new version. To update the plugin itself:
 
 | Client | Command |
 | --- | --- |
@@ -144,7 +165,7 @@ The server runs as `@timetick/mcp@latest`, so restarting the client picks up a n
 
 ## Uninstall
 
-Ask the agent to sign out first, so the API key is deleted on TimeTick. Otherwise delete it later under **API keys** in the portal.
+Uninstalling doesn't delete the API key TimeTick created when you signed in. Delete it under **API keys** in the portal.
 
 | Client | Command |
 | --- | --- |
@@ -164,11 +185,13 @@ Check the address and path, and that the protocol of the endpoint matches your C
 
 ### Sign-in doesn't open a browser
 
-The agent shows a link instead. Open it on the same computer. On a remote machine over SSH, run `npx -y @timetick/mcp@latest login --no-browser`, forward the port shown in the link with `ssh -L <port>:127.0.0.1:<port> <host>`, and open the link locally. Pass `--port <port>` to choose the port in advance.
+Start the sign-in from your client, as shown under [Sign in](#sign-in). In Codex, `codex mcp login timetick --no-browser` prints the link instead of opening it.
+
+With the npx setup, the agent shows a link instead. Open it on the same computer. On a remote machine over SSH, run `npx -y @timetick/mcp@latest login --no-browser`, forward the port shown in the link with `ssh -L <port>:127.0.0.1:<port> <host>`, and open the link locally. Pass `--port <port>` to choose the port in advance.
 
 ### Sign-in says `TIMETICK_API_TOKEN` is set
 
-A key in the client config always takes precedence. To sign in through the browser, remove it and restart the client.
+This happens with the npx setup. A key in the client config always takes precedence. To sign in through the browser, remove it and restart the client.
 
 ### A `Remote:` step failed after 10 minutes
 
@@ -180,7 +203,7 @@ Either the trial never started or the project has no active plan. If onboarding 
 
 ### No TimeTick tools after installing
 
-Restart the client, and check that `node --version` shows 18.14 or later.
+Restart the client and finish the sign-in in the browser. The client lists the TimeTick tools only after you sign in.
 
 ## Support
 

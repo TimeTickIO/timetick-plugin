@@ -7,10 +7,10 @@ disable-model-invocation: true
 
 Explain a test run to the user. Follow the `timetick-testing` skill for the details of each tool. Don't change or rerun anything until the user agrees.
 
-1. The TimeTick tools come from the `timetick` MCP server. If your client loads tools on demand, search for them by name, such as `whoami` or `list_simulators`, before you decide a tool is missing. Call `whoami`, and `login` if the user isn't signed in.
+1. The TimeTick tools come from the `timetick` MCP server. If your client loads tools on demand, search for them by name, such as `whoami` or `list_simulators`, before you decide a tool is missing. If they are still missing, ask the user to sign in to TimeTick from the client: `/mcp` in Claude Code, `/mcp login timetick` in Codex, `/mcp auth timetick` in Gemini CLI. Then call `whoami`.
 2. Find the run from the text after the command:
    - A run id: use it.
-   - A portal link to a test run, `https://app.timetick.io/projects/<project id>/test-executions/<run id>`: take the run id. If the project isn't the active one, switch with `use_project`.
+   - A portal link to a test run, `https://app.timetick.io/projects/<project id>/test-executions/<run id>`: take the run id, and pass the project id as `project` to each tool.
    - A portal link to a Stress Test, `.../stress-test-executions/<id>`: that id is the Stress Test id for `get_stress_test`.
    - "My last run" or nothing: take the newest failed entry from `list_latest_test_runs`, or the newest entry if none failed. An entry with `totalCount` above 1 is a Stress Test: use its `stressTestId`.
 3. For a single run:

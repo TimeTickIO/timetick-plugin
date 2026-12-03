@@ -2,7 +2,8 @@
 
 ## 0.4.0 (2026-12-01)
 
-- Sign in through the browser: the agent opens TimeTick, you sign in and click Allow. You can also run `npx -y @timetick/mcp@latest login` in a terminal.
+- The plugin connects to the hosted TimeTick server at `https://mcp.timetick.io/mcp` and no longer needs Node.js. Your client opens TimeTick in the browser to sign in.
+- The npm server `@timetick/mcp` signs in through the browser: the agent opens TimeTick, you sign in and click Allow. You can also run `npx -y @timetick/mcp@latest login` in a terminal.
 - Five commands: `demo`, `test-csms`, `test-charger`, `stress-test` and `explain-run`. `test-charger` now tests a real charger only. Use `test-csms` to test a CSMS.
 - OCPP 2.1, as a protocol of its own next to 1.6 and 2.0.1.
 - `search_docs` and `read_docs` tools: the agent searches and reads the TimeTick docs before it guesses how a test, step or status works. They need no sign-in.

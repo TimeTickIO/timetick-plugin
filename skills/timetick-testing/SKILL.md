@@ -22,11 +22,11 @@ Talk to the user in these terms: test, test plan, test run, simulator, hardware,
 
 ## 1. Sign in and pick a project
 
-1. The TimeTick tools come from the `timetick` MCP server. If your client loads tools on demand, search for them by name, such as `whoami` or `list_simulators`, before you decide a tool is missing. Call `whoami`. If not signed in, call `login`. It opens TimeTick in the browser, where the user signs in or signs up and clicks Allow. If the page didn't open, `login` returns a link after 20 seconds: show it, and call `whoami` once the user says they approved.
-2. Without a browser on the machine, the user can run `npx -y @timetick/mcp@latest login` in a terminal, or create a key under API keys in the portal and set it as `TIMETICK_API_TOKEN` in the client config.
+1. The TimeTick tools come from the `timetick` MCP server. If your client loads tools on demand, search for them by name, such as `whoami` or `list_simulators`, before you decide a tool is missing.
+2. The user signs in to TimeTick from the client, which opens TimeTick in the browser, where the user signs in or signs up and clicks Allow. Until then the client lists no TimeTick tools. If they are missing, or a tool says the sign-in is no longer accepted, ask the user to sign in: `/mcp` in Claude Code, `/mcp login timetick` in Codex (or `codex mcp login timetick` in a shell), `/mcp auth timetick` in Gemini CLI. Then call `whoami`.
 3. Never ask for a TimeTick password or API key in chat. API keys are created, rotated and deleted only in the portal.
-4. To switch accounts, call `logout`, then `login`, and tell the user to choose "Use a different account" on the Allow page.
-5. Call `get_context`. An account with no project gets one from `create_project`, which also starts the free trial. With several projects and none active, ask the user which one, then call `use_project`. More projects need payment details in the portal.
+4. To switch accounts, the user signs out of TimeTick in the client, connects again and chooses "Use a different account" on the Allow page.
+5. Call `get_context`. An account with no project gets one from `create_project`, which also starts the free trial. Ask the user for the project's timezone. With several projects, ask the user which one, then pass its name or id as `project` to each tool. More projects need payment details in the portal.
 6. If `get_context` says the project is read-only, do what it says. If the trial never started because onboarding in the portal was left unfinished, the owner starts it with `start_trial`. A project without an active plan needs one in the portal.
 
 ## 2. Ask only what you can't look up
@@ -112,7 +112,7 @@ Report what ran, pass or fail, the duration, each failed step with its reason, t
 ## Rules
 
 - Confirm before deleting anything, and before stopping a run you didn't start.
-- Work in the active project. To work in another one, call `use_project` first.
+- With several projects, pass the project name or id as `project` to each tool.
 - `simulator` arguments accept a name, an id or a portal link.
 - When unsure how something in TimeTick works, search the docs with `search_docs` and read the page with `read_docs` instead of guessing.
 - When a tool you need isn't available, the user does it in the portal. Some clients, such as Codex, load only the core tools: deleting things, tags, API keys, your profile, renaming or deleting a project, and changing or deleting a test run are then done in the portal.
